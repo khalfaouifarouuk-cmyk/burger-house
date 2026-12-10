@@ -11,61 +11,76 @@
 </head>
 <body>
 
-    <!-- Navbar -->
+    <!-- شريط التنقل العلوي -->
     <nav class="navbar">
         <div class="container nav-container">
+            <!-- زر القائمة الجانبية -->
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            
             <div class="logo">🍔 BURGER HOUSE</div>
+            
             <div class="nav-actions">
-                <!-- زر اللغة -->
                 <button class="lang-switch" id="langSwitch" onclick="toggleLanguage()">
                     <span id="langLabel">FR</span> 🇫🇷
                 </button>
-                <div class="nav-links">
-                    <a href="#menu" data-ar="القائمة" data-fr="Menu" data-en="Menu">القائمة</a>
-                    <a href="#steps" data-ar="كيفاش تطلب" data-fr="Commander" data-en="How to order">كيفاش تطلب</a>
-                    <a href="#reviews" data-ar="آراء الزبائن" data-fr="Avis" data-en="Reviews">آراء الزبائن</a>
-                </div>
+                <a href="https://wa.me/213551837779" class="btn-commander" data-ar="اطلب الآن" data-fr="Commander" data-en="Order">اطلب الآن</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- القائمة الجانبية (Sidebar) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🍔</div>
+            <h2>Burger House</h2>
+            <button class="close-sidebar" onclick="closeSidebar()">✕</button>
+        </div>
+        
+        <div class="sidebar-content">
+            <p class="sidebar-desc" data-ar="أفضل برجر في الجزائر. توصيل 58 ولاية." data-fr="Les meilleurs burgers en Algérie. Livraison 58 wilayas." data-en="The best burgers in Algeria. Delivery 58 wilayas.">أفضل برجر في الجزائر. توصيل 58 ولاية.</p>
+
+            <div class="nav-section">
+                <h3 class="section-title-sidebar" data-ar="التنقل" data-fr="NAVIGATION" data-en="NAVIGATION">التنقل</h3>
+                <ul class="sidebar-links">
+                    <li><a href="#home" onclick="closeSidebar()" data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#menu" onclick="closeSidebar()" data-ar="القائمة" data-fr="Menu" data-en="Menu">القائمة</a></li>
+                    <li><a href="#steps" onclick="closeSidebar()" data-ar="كيفاش تطلب" data-fr="Commander" data-en="How to order">كيفاش تطلب</a></li>
+                    <li><a href="#reviews" onclick="closeSidebar()" data-ar="آراء الزبائن" data-fr="Avis" data-en="Reviews">آراء الزبائن</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="section-title-sidebar" data-ar="تابعنا" data-fr="SUIVEZ-NOUS" data-en="FOLLOW US">تابعنا</h3>
+                <div class="social-sidebar-links">
+                    <a href="https://tiktok.com/@burgerhouse" target="_blank" class="social-side-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        TikTok
+                    </a>
+                    <a href="https://wa.me/213551837779" target="_blank" class="social-side-btn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
     <header class="hero" id="home">
         <div class="hero-badge" data-ar="لحم و دجاج" data-fr="BEEF & CHICKEN" data-en="BEEF & CHICKEN">لحم و دجاج 🍔</div>
         <h1 class="hero-title" data-ar="الطعم <br><em>الأصلي</em>" data-fr="Le goût <br><em>Authentique</em>" data-en="The <br><em>Original</em> Taste">الطعم <br><em>الأصلي</em></h1>
         <p class="hero-subtitle" data-ar="لحم طازج 100%، خبز محلي، وصلات سرية.<br>ابتداءً من 750 د.ج فقط" data-fr="Viande fraîche 100%, pain local, sauces secrètes.<br>À partir de 750 DA seulement" data-en="100% fresh meat, local bread, secret sauces.<br>Starting at 750 DA only">لحم طازج 100%، خبز محلي، وصلات سرية.<br>ابتداءً من 750 د.ج فقط</p>
-        
-        <div class="hero-features">
-            <div class="h-feat">
-                <span class="icon">💵</span>
-                <h4 data-ar="الدفع عند الاستلام" data-fr="Paiement à la livraison" data-en="Cash on delivery">الدفع عند الاستلام</h4>
-                <p data-ar="ادفع كي توصلك" data-fr="Payez à la réception" data-en="Pay when you receive">ادفع كي توصلك</p>
-            </div>
-            <div class="h-feat">
-                <span class="icon">📞</span>
-                <h4 data-ar="تأكيد هاتفي" data-fr="Confirmation téléphonique" data-en="Phone confirmation">تأكيد هاتفي</h4>
-                <p data-ar="نعيطولك قبل" data-fr="On vous appelle avant" data-en="We call you before">نعيطولك قبل</p>
-            </div>
-            <div class="h-feat">
-                <span class="icon">🚚</span>
-                <h4 data-ar="توصيل 58 ولاية" data-fr="Livraison 58 wilayas" data-en="Delivery 58 wilayas">توصيل 58 ولاية</h4>
-                <p data-ar="لكامل الجزائر" data-fr="Partout en Algérie" data-en="All over Algeria">لكامل الجزائر</p>
-            </div>
-            <div class="h-feat">
-                <span class="icon">✓</span>
-                <h4 data-ar="جودة عالية" data-fr="Qualité premium" data-en="Premium quality">جودة عالية</h4>
-                <p data-ar="100% طازج" data-fr="100% frais" data-en="100% fresh">100% طازج</p>
-            </div>
-        </div>
     </header>
 
-    <!-- Menu Sections -->
+    <!-- Menu Section -->
     <section class="menu-section" id="menu">
         <div class="container">
             <div class="category-header">
                 <span class="category-badge" data-ar="🍔 برجر" data-fr="🍔 BURGERS" data-en="🍔 BURGERS">🍔 برجر</span>
                 <h2 class="category-title" data-ar="البرجر" data-fr="Burgers" data-en="Burgers">البرجر</h2>
-                <p class="category-desc" data-ar="4 أنواع متوفرة" data-fr="4 options disponibles" data-en="4 options available">4 أنواع متوفرة</p>
             </div>
 
             <div class="menu-grid">
@@ -73,16 +88,13 @@
                 <div class="menu-card">
                     <div class="img-wrapper">
                         <span class="badge best" data-ar="🔥 الأكثر مبيعاً" data-fr="🔥 Best Seller" data-en="🔥 Best Seller">🔥 الأكثر مبيعاً</span>
-                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="Classic Burger" class="product-img">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="Classic Burger">
                     </div>
                     <div class="card-info">
-                        <div class="brand">House Special</div>
                         <h3 class="item-name" data-ar="كلاسيك برجر" data-fr="Classic Burger" data-en="Classic Burger">كلاسيك برجر</h3>
-                        <p class="item-desc" data-ar="لحم بقري طازج، جبنة شيدر، خس، طماطم" data-fr="Bœuf frais, cheddar, laitue, tomate" data-en="Fresh beef, cheddar, lettuce, tomato">لحم بقري طازج، جبنة شيدر، خس، طماطم</p>
                         <div class="price-box">
-                            <span class="new-price" data-ar="800 د.ج" data-fr="800 DA" data-en="800 DA">800 د.ج</span>
-                            <span class="old-price" data-ar="1000 د.ج" data-fr="1000 DA" data-en="1000 DA">1000 د.ج</span>
-                            <span class="discount">-20%</span>
+                            <span class="new-price">800 د.ج</span>
+                            <span class="old-price">1000 د.ج</span>
                         </div>
                         <button class="btn-order" onclick="orderItem('كلاسيك برجر', 'Classic Burger', 800)" data-ar="اطلب الآن" data-fr="Commander" data-en="Order Now">اطلب الآن</button>
                     </div>
@@ -92,16 +104,13 @@
                 <div class="menu-card">
                     <div class="img-wrapper">
                         <span class="badge new" data-ar="✨ جديد" data-fr="✨ Nouveau" data-en="✨ New">✨ جديد</span>
-                        <img src="https://images.unsplash.com/photo-1594212618900-4f0b3a6a2b0a?q=80&w=600&auto=format&fit=crop" alt="Double Cheese" class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594212618900-4f0b3a6a2b0a?q=80&w=600&auto=format&fit=crop" alt="Double Cheese">
                     </div>
                     <div class="card-info">
-                        <div class="brand">House Special</div>
                         <h3 class="item-name" data-ar="دوبل تشيز" data-fr="Double Cheese" data-en="Double Cheese">دوبل تشيز</h3>
-                        <p class="item-desc" data-ar="قطعتين لحم، جبنة مضاعفة، بصل مكرمل" data-fr="Double viande, double fromage, oignons caramélisés" data-en="Double meat, double cheese, caramelized onions">قطعتين لحم، جبنة مضاعفة، بصل مكرمل</p>
                         <div class="price-box">
-                            <span class="new-price" data-ar="1100 د.ج" data-fr="1100 DA" data-en="1100 DA">1100 د.ج</span>
-                            <span class="old-price" data-ar="1400 د.ج" data-fr="1400 DA" data-en="1400 DA">1400 د.ج</span>
-                            <span class="discount">-21%</span>
+                            <span class="new-price">1100 د.ج</span>
+                            <span class="old-price">1400 د.ج</span>
                         </div>
                         <button class="btn-order" onclick="orderItem('دوبل تشيز', 'Double Cheese', 1100)" data-ar="اطلب الآن" data-fr="Commander" data-en="Order Now">اطلب الآن</button>
                     </div>
@@ -110,16 +119,13 @@
                 <!-- Item 3 -->
                 <div class="menu-card">
                     <div class="img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600&auto=format&fit=crop" alt="Chicken Burger" class="product-img">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=600&auto=format&fit=crop" alt="Chicken Burger">
                     </div>
                     <div class="card-info">
-                        <div class="brand">House Special</div>
                         <h3 class="item-name" data-ar="تشيكن برجر" data-fr="Chicken Burger" data-en="Chicken Burger">تشيكن برجر</h3>
-                        <p class="item-desc" data-ar="صدر دجاج مقرمش، مخلل، صوص الثوم" data-fr="Poulet croustillant, cornichons, sauce à l'ail" data-en="Crispy chicken breast, pickles, garlic sauce">صدر دجاج مقرمش، مخلل، صوص الثوم</p>
                         <div class="price-box">
-                            <span class="new-price" data-ar="750 د.ج" data-fr="750 DA" data-en="750 DA">750 د.ج</span>
-                            <span class="old-price" data-ar="950 د.ج" data-fr="950 DA" data-en="950 DA">950 د.ج</span>
-                            <span class="discount">-21%</span>
+                            <span class="new-price">750 د.ج</span>
+                            <span class="old-price">950 د.ج</span>
                         </div>
                         <button class="btn-order" onclick="orderItem('تشيكن برجر', 'Chicken Burger', 750)" data-ar="اطلب الآن" data-fr="Commander" data-en="Order Now">اطلب الآن</button>
                     </div>
@@ -128,130 +134,16 @@
                 <!-- Item 4 -->
                 <div class="menu-card">
                     <div class="img-wrapper">
-                        <span class="badge hot">-18%</span>
-                        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=600&auto=format&fit=crop" alt="Spicy Burger" class="product-img">
+                        <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=600&auto=format&fit=crop" alt="Spicy Burger">
                     </div>
                     <div class="card-info">
-                        <div class="brand">House Special</div>
                         <h3 class="item-name" data-ar="سبايسي برجر" data-fr="Spicy Burger" data-en="Spicy Burger">سبايسي برجر</h3>
-                        <p class="item-desc" data-ar="لحم حار، جبنة، هالبينو، صوص حار" data-fr="Viande épicée, fromage, jalapeños, sauce piquante" data-en="Spicy meat, cheese, jalapeños, hot sauce">لحم حار، جبنة، هالبينو، صوص حار</p>
                         <div class="price-box">
-                            <span class="new-price" data-ar="900 د.ج" data-fr="900 DA" data-en="900 DA">900 د.ج</span>
-                            <span class="old-price" data-ar="1100 د.ج" data-fr="1100 DA" data-en="1100 DA">1100 د.ج</span>
-                            <span class="discount">-18%</span>
+                            <span class="new-price">900 د.ج</span>
+                            <span class="old-price">1100 د.ج</span>
                         </div>
                         <button class="btn-order" onclick="orderItem('سبايسي برجر', 'Spicy Burger', 900)" data-ar="اطلب الآن" data-fr="Commander" data-en="Order Now">اطلب الآن</button>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Steps Section -->
-    <section class="steps-section" id="steps">
-        <div class="container">
-            <div class="steps-header">
-                <span class="category-badge" data-ar="📋 كيفاش تطلب" data-fr="📋 COMMENT COMMANDER" data-en="📋 HOW TO ORDER">📋 كيفاش تطلب</span>
-                <h2 class="category-title" data-ar="4 خطوات بسيطة" data-fr="4 étapes simples" data-en="4 simple steps">4 خطوات بسيطة</h2>
-            </div>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-num">01</div>
-                    <div class="step-icon">🔍</div>
-                    <h3 data-ar="اختار" data-fr="Choisissez" data-en="Choose">اختار</h3>
-                    <p data-ar="الوجبة المفضلة تاعك" data-fr="Votre plat préféré" data-en="Your favorite meal">الوجبة المفضلة تاعك</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">02</div>
-                    <div class="step-icon">📱</div>
-                    <h3 data-ar="اطلب" data-fr="Commandez" data-en="Order">اطلب</h3>
-                    <p data-ar="عبر الواتساب" data-fr="Via WhatsApp" data-en="Via WhatsApp">عبر الواتساب</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">03</div>
-                    <div class="step-icon">📞</div>
-                    <h3 data-ar="نأكدو" data-fr="On confirme" data-en="We confirm">نأكدو</h3>
-                    <p data-ar="نعيطولك قبل التوصيل" data-fr="On vous appelle avant" data-en="We call you before delivery">نعيطولك قبل التوصيل</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num">04</div>
-                    <div class="step-icon">🚚</div>
-                    <h3 data-ar="استلم" data-fr="Recevez" data-en="Receive">استلم</h3>
-                    <p data-ar="وادفع عند الاستلام" data-fr="Payez à la réception" data-en="Pay on delivery">وادفع عند الاستلام</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reviews -->
-    <section class="reviews-section" id="reviews">
-        <div class="container">
-            <div class="steps-header">
-                <span class="category-badge" data-ar="💬 شهادات" data-fr="💬 TÉMOIGNAGES" data-en="💬 REVIEWS">💬 شهادات</span>
-                <h2 class="category-title" data-ar="واش قالو الزبائن" data-fr="Ce qu'ils disent" data-en="What they say">واش قالو الزبائن</h2>
-            </div>
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text" data-ar='"أحسن برجر كليتو في حياتي! اللحم طري بزاف والصوص هايل."' data-fr='"Le meilleur burger de ma vie! La viande est super tendre."' data-en='"Best burger of my life! The meat is super tender."'>"أحسن برجر كليتو في حياتي! اللحم طري بزاف والصوص هايل."</p>
-                    <div class="reviewer">
-                        <div class="avatar">أ</div>
-                        <span data-ar="أمين ب. - الجزائر" data-fr="Amine B. - Alger" data-en="Amine B. - Algiers">أمين ب. - الجزائر</span>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text" data-ar='"الخدمة سريعة، والتوصيل كان في وقتو. يعطيكم الصحة!"' data-fr='"Service rapide, livraison à l\'heure. Merci!"' data-en='"Fast service, on-time delivery. Thanks!"'>"الخدمة سريعة، والتوصيل كان في وقتو. يعطيكم الصحة!"</p>
-                    <div class="reviewer">
-                        <div class="avatar">س</div>
-                        <span data-ar="سارة م. - وهران" data-fr="Sara M. - Oran" data-en="Sara M. - Oran">سارة م. - وهران</span>
-                    </div>
-                </div>
-                <div class="review-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="review-text" data-ar='"جربت الدوبل تشيز وكان روعة! راح نعاود نطلب أكيد."' data-fr='"J\'ai testé le Double Cheese, c\'était génial! Je recommande."' data-en='"I tried the Double Cheese, it was great! I recommend."'>"جربت الدوبل تشيز وكان روعة! راح نعاود نطلب أكيد."</p>
-                    <div class="reviewer">
-                        <div class="avatar">ي</div>
-                        <span data-ar="ياسين ر. - قسنطينة" data-fr="Yacine R. - Constantine" data-en="Yacine R. - Constantine">ياسين ر. - قسنطينة</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Bottom -->
-    <section class="cta-section">
-        <div class="container">
-            <h2 data-ar="راك مستعد تجرب <br>الطعم الأصلي؟" data-fr="Prêt à goûter <br>le goût authentique?" data-en="Ready to taste <br>the original flavor?">راك مستعد تجرب <br>الطعم الأصلي؟</h2>
-            <p data-ar="اطلب الآن واستفد من توصيل مجاني فوق 1500 د.ج 🎁" data-fr="Commandez maintenant et profitez de la livraison gratuite dès 1500 DA 🎁" data-en="Order now and get free delivery over 1500 DA 🎁">اطلب الآن واستفد من توصيل مجاني فوق 1500 د.ج 🎁</p>
-            <a href="https://wa.me/213551837779" class="btn-cta" data-ar="💬 اطلب عبر واتساب" data-fr="💬 Commander sur WhatsApp" data-en="💬 Order on WhatsApp">💬 اطلب عبر واتساب</a>
-        </div>
-    </section>
-
-    <!-- Socials & QR Section (جديد) -->
-    <section class="social-section">
-        <div class="container">
-            <div class="social-box">
-                <div class="social-left">
-                    <h3 data-ar="تابعنا على السوشيال ميديا" data-fr="Suivez-nous" data-en="Follow us">تابعنا على السوشيال ميديا</h3>
-                    <div class="social-links">
-                        <a href="https://tiktok.com/@burgerhouse" target="_blank" class="social-btn tiktok">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                            TikTok
-                        </a>
-                        <a href="https://instagram.com/burgerhouse" target="_blank" class="social-btn insta">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                            Instagram
-                        </a>
-                        <a href="https://facebook.com/burgerhouse" target="_blank" class="social-btn fb">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            Facebook
-                        </a>
-                    </div>
-                </div>
-                <div class="social-right">
-                    <h3 data-ar="امسح الكود واطلب" data-fr="Scannez le code" data-en="Scan the code">امسح الكود واطلب</h3>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/213551837779" alt="QR Code" class="qr-code">
                 </div>
             </div>
         </div>
@@ -269,4 +161,4 @@
 
     <script src="script.js"></script>
 </body>
-</html>
+    </html>
