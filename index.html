@@ -1,93 +1,242 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برجر هاوس | Burger House</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root{--primary:#8B0000;--secondary:#FF6B35;--gold:#FFD700;--bg:#fff8f0;--white:#fff;--wa:#25D366}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:var(--bg);color:#333;line-height:1.6}
-header{background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920&q=80');background-size:cover;background-position:center;background-color:#8B0000;height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--white);padding:20px}
-header h1{font-size:3.5rem;margin-bottom:15px;color:var(--gold);text-shadow:2px 2px 8px rgba(0,0,0,0.8)}
-header p{font-size:1.3rem;margin-bottom:25px;max-width:600px}
-.btn{display:inline-block;background:var(--secondary);color:var(--white);padding:14px 35px;text-decoration:none;border-radius:50px;font-weight:bold;transition:.3s;font-size:1.1rem;margin:5px}
-.btn:hover{background:var(--gold);color:var(--primary);transform:translateY(-3px)}
-.btn-gold{background:var(--gold);color:var(--primary)}
-section{padding:60px 20px;max-width:1000px;margin:0 auto;text-align:center}
-h2{font-size:2.2rem;color:var(--primary);margin-bottom:30px;display:inline-block}
-h2::after{content:'';display:block;width:50%;height:4px;background:var(--secondary);margin:10px auto 0;border-radius:2px}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px}
-.menu-item{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);transition:.3s;border-top:4px solid var(--secondary)}
-.menu-item:hover{transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.12)}
-.menu-item i{font-size:2.5rem;color:var(--secondary);margin-bottom:15px}
-.menu-item h3{color:var(--primary);margin-bottom:10px}
-.menu-item .price{color:var(--gold);font-weight:bold;font-size:1.3rem}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:30px}
-.gallery-grid img{width:100%;height:250px;object-fit:cover;border-radius:15px;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
-.gallery-grid img:hover{transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.2)}
-.qr-section{background:var(--primary);color:var(--white);padding:40px 20px;border-radius:15px;margin-top:30px}
-.qr-section h3{color:var(--gold);margin-bottom:20px}
-.qr-code{background:var(--white);padding:20px;border-radius:15px;display:inline-block;margin:20px 0}
-.qr-code img{width:200px;height:200px}
-.contact-info{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:30px}
-.contact-card{background:var(--white);padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);flex:1;min-width:250px;border-top:4px solid var(--gold)}
-.contact-card h3{color:var(--primary);margin-bottom:15px;text-align:center}
-.contact-card p{margin-bottom:10px;display:flex;align-items:center;gap:10px;justify-content:center}
-.social-links{margin-top:20px;display:flex;justify-content:center;gap:15px}
-.social-links a{color:var(--primary);font-size:1.8rem;text-decoration:none;transition:.3s}
-.social-links a:hover{color:var(--secondary);transform:scale(1.2)}
-.whatsapp-float{position:fixed;bottom:30px;left:30px;background:var(--wa);color:#fff;width:65px;height:65px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:32px;box-shadow:2px 2px 15px rgba(0,0,0,0.3);text-decoration:none;z-index:1000;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-footer{background:var(--primary);color:var(--white);text-align:center;padding:25px;margin-top:40px}
-footer p{color:var(--gold)}
-@media(max-width:768px){header h1{font-size:2.5rem}.contact-info{flex-direction:column}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Burger House | برجر هاوس</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <!-- ربط ملف CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>🍔 برجر هاوس</h1>
-<p>ألذ برجر في المدينة! لحم طازج، خبز محلي، وصلات سرية</p>
-<a href="#menu" class="btn">اطلب الآن</a>
-<a href="#menu" class="btn btn-gold">شوف قائمتنا</a>
-</header>
-<section id="menu">
-<h2>قائمتنا</h2>
-<div class="menu-grid">
-<div class="menu-item"><i class="fas fa-hamburger"></i><h3>كلاسيك برجر</h3><p>لحم بقري + خس + طماطم + جبنة</p><span class="price">450 د.ج</span></div>
-<div class="menu-item"><i class="fas fa-drumstick-bite"></i><h3>تشيكن برجر</h3><p>دجاج مقرمش + صوص خاص</p><span class="price">400 د.ج</span></div>
-<div class="menu-item"><i class="fas fa-bacon"></i><h3>بيكون برجر</h3><p>لحم + بيكون + جبنة شيدر</p><span class="price">600 د.ج</span></div>
-<div class="menu-item"><i class="fas fa-pepper-hot"></i><h3>سبايسي برجر</h3><p>لحم حار + فلفل حار + صوص</p><span class="price">500 د.ج</span></div>
-<div class="menu-item"><i class="fas fa-cheese"></i><h3>دبل تشيز</h3><p>طبقتين لحم + جبنة مزدوجة</p><span class="price">700 د.ج</span></div>
-<div class="menu-item"><i class="fas fa-star"></i><h3>باقة عائلية</h3><p>4 برجر + بطاطس + مشروبات</p><span class="price">2000 د.ج</span></div>
-</div>
-</section>
-<section id="gallery">
-<h2>من أطباقنا</h2>
-<div class="gallery-grid">
-<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="برجر كلاسيك">
-<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&q=80" alt="برجر دجاج">
-<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&q=80" alt="برجر لحم">
-<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80" alt="بطاطس مقلية">
-</div>
-</section>
-<section id="qr">
-<div class="qr-section">
-<h3><i class="fas fa-qrcode"></i> امسح الكود واطلب مباشرة!</h3>
-<p>شارك هذا الكود مع أصدقائك</p>
-<div class="qr-code"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://khalfaouifarouuk-cmyk.github.io/burger-house/" alt="QR"></div>
-<p style="color:var(--gold);margin-top:15px">📱 امسح بكاميرا هاتفك</p>
-</div>
-</section>
-<section id="contact">
-<h2>تواصل معنا</h2>
-<div class="contact-info">
-<div class="contact-card"><h3><i class="fas fa-clock"></i> مواعيد العمل</h3><p><i class="fas fa-calendar-day"></i> كل الأيام: 11:00 ص - 12:00 م</p><p><i class="fas fa-motorcycle"></i> توصيل مجاني للطلبات فوق 1500 د.ج</p></div>
-<div class="contact-card"><h3><i class="fas fa-map-marker-alt"></i> العنوان</h3><p><i class="fas fa-map-pin"></i> شارع ديدوش مراد، الجزائر العاصمة</p><p><i class="fas fa-phone"></i> +213 551 837 779</p><div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div></div>
-</div>
-</section>
-<footer><p>© 2024 برجر هاوس. جميع الحقوق محفوظة.</p></footer>
-<a href="https://wa.me/213551837779?text=مرحباً،%20أريد%20طلب%20من%20برجر%20هاوس" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">🍔 برجر هاوس</div>
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#menu">القائمة</a>
+                <a href="#reviews">آراء الزبائن</a>
+                <a href="#contact">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">ألذ برجر<br>في <em>المدينة</em></h1>
+            <p class="hero-subtitle">لحم طازج 100%، خبز محلي، وصلات سرية. اطلب الآن وجرب الطعم الذي لا يقاوم.</p>
+            <a href="#menu" class="btn btn-primary">شوف القائمة</a>
+            <a href="https://wa.me/213551837779" class="btn btn-outline">اطلب الآن</a>
+        </div>
+    </header>
+
+    <!-- Features Bar -->
+    <div class="features-bar">
+        <div class="feature-item">
+            <span class="feature-icon">🥩</span>
+            <h3 class="feature-title">لحم طازج</h3>
+            <p class="feature-desc">100% لحم بقري</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🚚</span>
+            <h3 class="feature-title">توصيل سريع</h3>
+            <p class="feature-desc">في جميع الولايات</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">💳</span>
+            <h3 class="feature-title">الدفع عند الاستلام</h3>
+            <p class="feature-desc">ادفع كي توصلك</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">⏰</span>
+            <h3 class="feature-title">خدمة سريعة</h3>
+            <p class="feature-desc">وجبة في 15 دقيقة</p>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">من <em>أطباقنا</em></h2>
+                <p style="color: var(--text-secondary);">اكلات محضرة بحب وبمكونات طازجة</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-card">
+                    <span class="badge hot">🔥 الأكثر مبيعاً</span>
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="كلاسيك برجر" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">كلاسيك برجر</h3>
+                        <p class="menu-desc">لحم بقري طازج، جبنة شيدر، خس، طماطم، وصوص برجر هاوس الخاص.</p>
+                        <div class="price-container">
+                            <span class="menu-price">800 د.ج</span>
+                            <span class="old-price">1000 د.ج</span>
+                            <span class="discount">-20%</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('كلاسيك برجر', 800)">اطلب الآن</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card">
+                    <span class="badge">✨ جديد</span>
+                    <img src="https://images.unsplash.com/photo-1594212618900-4f0b3a6a2b0a?q=80&w=800&auto=format&fit=crop" alt="دوبل تشيز" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">دوبل تشيز</h3>
+                        <p class="menu-desc">قطعتين لحم بقري، جبنة مضاعفة، بصل مكرمل، وصوص باربكيو مدخن.</p>
+                        <div class="price-container">
+                            <span class="menu-price">1100 د.ج</span>
+                            <span class="old-price">1400 د.ج</span>
+                            <span class="discount">-21%</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('دوبل تشيز', 1100)">اطلب الآن</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card">
+                    <span class="badge hot">🔥 الأكثر مبيعاً</span>
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" alt="تشيكن برجر" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">تشيكن برجر</h3>
+                        <p class="menu-desc">صدر دجاج مقرمش، مخلل، خس، ومايونيز بالثوم. خفيف ولذيذ.</p>
+                        <div class="price-container">
+                            <span class="menu-price">750 د.ج</span>
+                            <span class="old-price">950 د.ج</span>
+                            <span class="discount">-21%</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('تشيكن برجر', 750)">اطلب الآن</button>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="menu-card">
+                    <span class="badge new">✨ جديد</span>
+                    <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=800&auto=format&fit=crop" alt="سبايسي برجر" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">سبايسي برجر</h3>
+                        <p class="menu-desc">لحم بقري حار، جبنة بيبر جاك، فلفل هالبينو، وصوص حار خاص.</p>
+                        <div class="price-container">
+                            <span class="menu-price">900 د.ج</span>
+                            <span class="old-price">1100 د.ج</span>
+                            <span class="discount">-18%</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('سبايسي برجر', 900)">اطلب الآن</button>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=800&auto=format&fit=crop" alt="مشروبات" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">مشروب غازي</h3>
+                        <p class="menu-desc">كوكا كولا، سبرايت، فانتا... باردة ومنعشة.</p>
+                        <div class="price-container">
+                            <span class="menu-price">150 د.ج</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('مشروب غازي', 150)">اطلب الآن</button>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop" alt="بطاطا مقلية" class="menu-image">
+                    <div class="menu-info">
+                        <h3 class="menu-name">بطاطا مقلية</h3>
+                        <p class="menu-desc">مقرمشة، مملحة، ومتبلة بالأعشاب. مثالية كطبق جانبي.</p>
+                        <div class="price-container">
+                            <span class="menu-price">300 د.ج</span>
+                        </div>
+                        <button class="btn-order" onclick="orderWhatsApp('بطاطا مقلية', 300)">اطلب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">آراء <em>الزبائن</em></h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"أحسن برجر كليتو في حياتي! اللحم طري بزاف والصوص هايل. راني نوصي بيه كامل."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">أ</div>
+                        <span>أمين ب. - الجزائر</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"الخدمة سريعة، والتوصيل كان في وقتو. البرجر كان سخون وطري. يعطيكم الصحة!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">س</div>
+                        <span>سارة م. - وهران</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"جربت الدوبل تشيز وكان روعة! الجبنة كتسيح واللحم بنين. راح نعاود نطلب أكيد."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">ي</div>
+                        <span>ياسين ر. - قسنطينة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تواصل <em>معنا</em></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span class="contact-icon">📍</span>
+                    <h3 class="contact-title">العنوان</h3>
+                    <p class="contact-text">شارع ديدوش مراد، الجزائر العاصمة</p>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">⏰</span>
+                    <h3 class="contact-title">مواعيد العمل</h3>
+                    <p class="contact-text">كل الأيام: 11:00 ص - 12:00 م</p>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">📞</span>
+                    <h3 class="contact-title">الهاتف</h3>
+                    <p class="contact-text">+213 551 837 779</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 برجر هاوس. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/213551837779" class="fab-wa" target="_blank" aria-label="اطلب عبر واتساب">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    </a>
+
+    <!-- ربط ملف JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
