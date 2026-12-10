@@ -2,12 +2,11 @@
 <html lang="fr" dir="ltr" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burger House | Le goût authentique</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
     <style>
         :root {
             --bg-body: #0a0a0a;
@@ -20,109 +19,160 @@
             --font-title: 'Playfair Display', serif;
             --font-body: 'Inter', sans-serif;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg-body); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
         img { max-width: 100%; display: block; }
 
-        /* Navbar */
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff; color: #000; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #eaeaea; }
-        .menu-btn { background: none; border: none; cursor: pointer; color: #000; display: flex; align-items: center; }
-        .logo { font-family: var(--font-title); font-size: 1.5rem; font-weight: 900; color: #333; text-align: center; line-height: 1; letter-spacing: -0.5px; }
-        .logo span { display: block; font-family: var(--font-body); font-size: 0.6rem; font-weight: 700; letter-spacing: 3px; color: var(--accent); margin-top: 4px; text-transform: uppercase; }
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .lang-switch { border: 1px solid var(--accent); background: transparent; padding: 6px 12px; border-radius: 30px; font-family: var(--font-body); font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #333; transition: 0.3s; }
-        .lang-switch:hover { background: var(--accent); color: #fff; }
-        .order-header-btn { background: var(--green); color: #fff; padding: 8px 16px; border-radius: 30px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 5px; }
+        /* PRELOADER */
+        .preloader { position: fixed; inset: 0; background: #0a0a0a; z-index: 9999; display: grid; place-items: center; transition: opacity 0.5s, visibility 0.5s; }
+        .preloader.done { opacity: 0; visibility: hidden; }
+        .preloader-inner { text-align: center; }
+        .preloader-logo { font-family: var(--font-title); font-size: 2rem; color: var(--accent); font-weight: 900; }
+        .preloader-bar { width: 160px; height: 3px; background: #222; border-radius: 10px; margin: 16px auto 0; overflow: hidden; }
+        .preloader-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
 
-        /* Sidebar */
-        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; }
+        /* NAVBAR */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-color); }
+        .menu-btn { background: none; border: none; cursor: pointer; color: #fff; display: flex; padding: 6px; }
+        .logo { font-family: var(--font-title); font-size: 1.4rem; font-weight: 900; color: #fff; text-align: center; line-height: 1; }
+        .logo span { display: block; font-family: var(--font-body); font-size: 0.6rem; font-weight: 700; letter-spacing: 3px; color: var(--accent); margin-top: 3px; }
+        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .lang-switch { border: 1px solid var(--accent); background: transparent; padding: 6px 12px; border-radius: 30px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: var(--accent); transition: 0.3s; }
+        .lang-switch:hover { background: var(--accent); color: #000; }
+        .order-header-btn { background: var(--green); color: #fff; padding: 8px 14px; border-radius: 30px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; }
+
+        /* SIDEBAR */
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; }
         .sidebar-overlay.active { opacity: 1; visibility: visible; }
-        .sidebar { position: fixed; top: 0; left: -100%; width: 85%; max-width: 340px; height: 100vh; background: #111; z-index: 1001; transition: 0.3s ease-in-out; padding: 30px; overflow-y: auto; border-right: 1px solid #222; }
+        .sidebar { position: fixed; top: 0; left: -100%; width: 85%; max-width: 340px; height: 100vh; background: #111; z-index: 1001; transition: 0.35s cubic-bezier(0.22,1,0.36,1); padding: 30px; overflow-y: auto; border-right: 1px solid #222; }
         .sidebar.active { left: 0; }
-        .sidebar-close { background: none; border: none; color: #fff; font-size: 1.5rem; float: right; cursor: pointer; }
-        .sidebar-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; text-align: center; }
-        .sidebar-header h2 { font-family: var(--font-title); color: var(--accent); font-size: 1.5rem; margin-bottom: 5px; margin-top: 15px; }
+        .sidebar-close { background: none; border: 1px solid #333; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; float: right; cursor: pointer; transition: 0.3s; }
+        .sidebar-close:hover { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
+        .sidebar-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; text-align: center; margin-top: 20px; }
+        .sidebar-header img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); margin-bottom: 14px; }
+        .sidebar-header h2 { font-family: var(--font-title); color: var(--accent); font-size: 1.5rem; }
         .sidebar-header p { color: var(--text-muted); font-size: 0.85rem; }
-        .sidebar-section { margin-bottom: 30px; }
-        .sidebar-section h3 { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
-        .sidebar-links li { margin-bottom: 15px; }
+        .sidebar-section { margin-bottom: 28px; clear: both; }
+        .sidebar-section h3 { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 14px; }
+        .sidebar-links li { margin-bottom: 14px; }
         .sidebar-links a { color: #ccc; font-size: 1.05rem; transition: 0.2s; }
-        .sidebar-links a:hover { color: var(--accent); padding-left: 5px; }
-        .social-sidebar { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-        .social-sidebar a { display: flex; align-items: center; gap: 10px; color: #ccc; font-size: 1rem; transition: 0.2s; }
+        .sidebar-links a:hover { color: var(--accent); padding-left: 6px; }
+        .social-sidebar { display: flex; flex-direction: column; gap: 12px; }
+        .social-sidebar a { display: flex; align-items: center; gap: 10px; color: #ccc; transition: 0.2s; }
         .social-sidebar a:hover { color: var(--accent); }
         .social-sidebar svg { width: 20px; height: 20px; fill: currentColor; }
 
-        /* Hero */
-        .hero {
-            padding: 100px 20px;
-            text-align: center;
-            background: linear-gradient(180deg, rgba(10,10,10,0.5) 0%, var(--bg-body) 100%),
-                        url('https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .hero h1 { font-family: var(--font-title); font-size: 3rem; line-height: 1.1; margin-bottom: 15px; color: #fff; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        /* HERO */
+        .hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; padding: 100px 20px; background: linear-gradient(180deg, rgba(10,10,10,0.55) 0%, var(--bg-body) 100%), url('hero.jpg') center/cover no-repeat; }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge { display: inline-block; background: rgba(212,165,116,0.15); border: 1px solid rgba(212,165,116,0.3); color: var(--accent); padding: 6px 16px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 20px; }
+        .hero h1 { font-family: var(--font-title); font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1.1; margin-bottom: 16px; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
         .hero h1 em { color: var(--accent); font-style: italic; }
-        .hero p { color: #ddd; font-size: 1.1rem; max-width: 500px; margin: 0 auto; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
+        .hero p { color: #ddd; font-size: 1.05rem; max-width: 520px; margin: 0 auto 28px; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+        .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn-hero { padding: 14px 28px; border-radius: 30px; font-weight: 700; font-size: 0.95rem; transition: 0.3s; cursor: pointer; border: none; }
+        .btn-hero.primary { background: var(--accent); color: #0a0a0a; }
+        .btn-hero.primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,165,116,0.4); }
+        .btn-hero.outline { background: transparent; border: 2px solid rgba(255,255,255,0.3); color: #fff; }
+        .btn-hero.outline:hover { border-color: var(--accent); color: var(--accent); }
 
-        /* Menu */
-        .menu-container { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        /* TRUST BAR */
+        .trust-bar { background: var(--bg-card); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 24px 20px; }
+        .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .trust-item { display: flex; align-items: center; gap: 12px; }
+        .trust-icon { font-size: 1.6rem; }
+        .trust-item strong { display: block; font-size: 0.85rem; color: #fff; }
+        .trust-item span { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* MENU */
+        .menu-container { padding: 70px 20px; max-width: 1200px; margin: 0 auto; }
         .category-header { text-align: center; margin-bottom: 40px; }
-        .category-header span { display: block; color: var(--accent); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+        .category-header span { display: block; color: var(--accent); font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; }
         .category-header h2 { font-family: var(--font-title); font-size: 2.2rem; color: #fff; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
-        
-        .card { background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: transform 0.3s; }
-        .card:hover { transform: translateY(-5px); border-color: rgba(212, 165, 116, 0.4); }
-        .card-img-wrapper { position: relative; height: 220px; background: #222; }
-        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-        .badge { position: absolute; top: 15px; left: 15px; padding: 5px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; z-index: 2; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .card { background: var(--bg-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); display: flex; flex-direction: column; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.3s; opacity: 0; transform: translateY(30px); }
+        .card.is-visible { opacity: 1; transform: translateY(0); }
+        .card:hover { transform: translateY(-6px); border-color: rgba(212,165,116,0.4); }
+        .card-img-wrapper { position: relative; height: 220px; background: #222; overflow: hidden; }
+        .card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .card:hover .card-img-wrapper img { transform: scale(1.08); }
+        .badge { position: absolute; top: 14px; left: 14px; padding: 5px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 700; z-index: 2; }
         .badge.best { background: #ff6b6b; color: #fff; }
         .badge.new { background: #4ecdc4; color: #000; }
-        
         .card-content { padding: 20px; display: flex; flex-direction: column; flex: 1; }
         .card-brand { font-size: 0.65rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 5px; }
-        .card-title { font-family: var(--font-title); font-size: 1.4rem; color: #fff; margin-bottom: 10px; }
-        .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; flex: 1; }
-        .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .card-title { font-family: var(--font-title); font-size: 1.4rem; color: #fff; margin-bottom: 8px; }
+        .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
+        .card-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.8rem; }
+        .stars { color: #f39c12; letter-spacing: 2px; }
+        .rating-count { color: var(--text-muted); }
+        .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
         .price-new { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
         .price-old { font-size: 0.9rem; text-decoration: line-through; color: var(--text-muted); }
-        .price-disc { font-size: 0.75rem; background: rgba(78, 205, 196, 0.15); color: #4ecdc4; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
-        .card-btn { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 30px; font-family: var(--font-body); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .price-disc { font-size: 0.75rem; background: rgba(78,205,196,0.15); color: #4ecdc4; padding: 2px 8px; border-radius: 4px; font-weight: 700; }
+        .card-btn { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 30px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.3s; font-family: inherit; }
         .card-btn:hover { background: var(--accent); color: var(--bg-body); }
 
-        /* Footer & QR */
-        .footer { text-align: center; padding: 60px 20px 40px; border-top: 1px solid var(--border-color); margin-top: 40px; }
-        .footer-qr { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 30px; }
-        .footer-qr h4 { color: var(--accent); margin-bottom: 15px; font-family: var(--font-title); font-size: 1.2rem; }
-        .footer-qr img { width: 120px; height: 120px; border-radius: 10px; background: #fff; padding: 5px; }
+        /* REVIEWS */
+        .reviews { padding: 60px 20px; background: var(--bg-card); border-top: 1px solid var(--border-color); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+        .review-card { background: var(--bg-body); padding: 24px; border-radius: 16px; border-left: 3px solid var(--accent); }
+        .review-stars { color: #f39c12; letter-spacing: 2px; margin-bottom: 12px; }
+        .review-card p { color: #ccc; font-size: 0.9rem; font-style: italic; margin-bottom: 14px; }
+        .review-author { display: flex; align-items: center; gap: 10px; }
+        .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent)); color: #0a0a0a; display: grid; place-items: center; font-weight: 700; }
+        .review-author strong { display: block; font-size: 0.9rem; }
+        .review-author span { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* INFO */
+        .info { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .info-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .info-card { background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color); }
+        .info-card h3 { font-family: var(--font-title); color: var(--accent); margin-bottom: 12px; font-size: 1.2rem; }
+        .info-card p { color: var(--text-muted); font-size: 0.9rem; }
+        .info-card a { color: var(--accent); font-weight: 600; }
+
+        /* FOOTER */
+        .footer { text-align: center; padding: 50px 20px 30px; border-top: 1px solid var(--border-color); }
+        .footer-qr { display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
+        .footer-qr h4 { color: var(--accent); margin-bottom: 12px; font-family: var(--font-title); font-size: 1.1rem; }
+        .footer-qr img { width: 120px; height: 120px; border-radius: 10px; background: #fff; padding: 6px; }
         .footer p { color: var(--text-muted); font-size: 0.85rem; }
 
         /* FAB */
-        .fab-whatsapp { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 100; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); }
-        .fab-whatsapp svg { width: 32px; height: 32px; fill: #fff; }
+        .fab-whatsapp { position: fixed; bottom: 22px; right: 22px; width: 58px; height: 58px; background: var(--green); border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 100; box-shadow: 0 10px 25px rgba(37,211,102,0.4); animation: pulse 2s infinite; }
+        .fab-whatsapp svg { width: 30px; height: 30px; fill: #fff; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); } 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+        @media (min-width: 768px) {
+            .trust-grid { grid-template-columns: repeat(4, 1fr); }
+            .info-grid { grid-template-columns: repeat(3, 1fr); }
+            .navbar { padding: 16px 40px; }
+        }
     </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <button class="menu-btn" onclick="toggleSidebar()">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-        <div class="logo">
-            BURGER
-            <span>HOUSE</span>
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">BURGER HOUSE</div>
+            <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
         </div>
+    </div>
+
+    <nav class="navbar">
+        <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="logo">BURGER<span>HOUSE</span></div>
         <div class="header-actions">
-            <!-- زر تغيير اللغة -->
             <button class="lang-switch" id="langBtn" onclick="changeLang()">FR</button>
-            
             <a href="https://wa.me/213551837779" class="order-header-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-                <span data-fr="Commander" data-ar="اطلب الآن" data-en="Order">Commander</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                <span data-fr="Commander" data-ar="اطلب" data-en="Order">Commander</span>
             </a>
         </div>
     </nav>
@@ -131,15 +181,16 @@
     <div class="sidebar" id="sidebar">
         <button class="sidebar-close" onclick="toggleSidebar()">✕</button>
         <div class="sidebar-header">
-            <img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=150" alt="Burger Logo" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+            <img src="logo.jpg" alt="Burger House">
             <h2>Burger House</h2>
-            <p data-fr="Le goût authentique en Algérie" data-ar="الطعم الأصلي في الجزائر" data-en="The authentic taste in Algeria">Le goût authentique en Algérie</p>
+            <p data-fr="Le goût authentique en Algérie" data-ar="الطعم الأصلي في الجزائر" data-en="Authentic taste in Algeria">Le goût authentique en Algérie</p>
         </div>
         <div class="sidebar-section">
             <h3 data-fr="NAVIGATION" data-ar="التنقل" data-en="NAVIGATION">NAVIGATION</h3>
             <ul class="sidebar-links">
                 <li><a href="#home" onclick="toggleSidebar()" data-fr="Accueil" data-ar="الرئيسية" data-en="Home">Accueil</a></li>
                 <li><a href="#menu" onclick="toggleSidebar()" data-fr="Menu" data-ar="القائمة" data-en="Menu">Menu</a></li>
+                <li><a href="#reviews" onclick="toggleSidebar()" data-fr="Avis" data-ar="آراء الزبائن" data-en="Reviews">Avis</a></li>
                 <li><a href="#contact" onclick="toggleSidebar()" data-fr="Contact" data-ar="اتصل بنا" data-en="Contact">Contact</a></li>
             </ul>
         </div>
@@ -159,146 +210,181 @@
     </div>
 
     <header class="hero" id="home">
-        <h1 data-fr="Le goût <br><em>Authentique</em>" data-ar="الطعم <br><em>الأصلي</em>" data-en="The <br><em>Original</em> Taste">Le goût <br><em>Authentique</em></h1>
-        <p data-fr="Viande fraîche 100%, pain local, sauces secrètes.<br>À partir de 750 DA seulement." data-ar="لحم طازج 100%، خبز محلي، وصلات سرية.<br>ابتداءً من 750 د.ج فقط" data-en="100% fresh meat, local bread, secret sauces.<br>Starting at 750 DA only.">Viande fraîche 100%, pain local, sauces secrètes.<br>À partir de 750 DA seulement.</p>
+        <div class="hero-content">
+            <span class="hero-badge">🍔 100% FRAIS</span>
+            <h1 data-fr="Le goût <br><em>Authentique</em>" data-ar="الطعم <br><em>الأصلي</em>" data-en="The <br><em>Original</em> Taste">Le goût <br><em>Authentique</em></h1>
+            <p data-fr="Viande fraîche 100%, pain local, sauces secrètes.<br>À partir de 750 DA seulement." data-ar="لحم طازج 100%، خبز محلي، وصلات سرية.<br>ابتداءً من 750 د.ج فقط." data-en="100% fresh meat, local bread, secret sauces.<br>Starting at 750 DA only.">Viande fraîche 100%, pain local, sauces secrètes.<br>À partir de 750 DA seulement.</p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn-hero primary" data-fr="Voir le Menu" data-ar="شوف القائمة" data-en="See Menu">Voir le Menu</a>
+                <a href="https://wa.me/213551837779" class="btn-hero outline" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</a>
+            </div>
+        </div>
     </header>
+
+    <section class="trust-bar">
+        <div class="trust-grid">
+            <div class="trust-item"><div class="trust-icon">💵</div><div><strong data-fr="Paiement livraison" data-ar="الدفع عند الاستلام" data-en="Cash on Delivery">Paiement livraison</strong><span data-fr="Payez à la réception" data-ar="ادفع عند الاستلام" data-en="Pay on receipt">Payez à la réception</span></div></div>
+            <div class="trust-item"><div class="trust-icon">🚚</div><div><strong data-fr="Livraison rapide" data-ar="توصيل سريع" data-en="Fast Delivery">Livraison rapide</strong><span data-fr="30-60 min" data-ar="30-60 دقيقة" data-en="30-60 min">30-60 min</span></div></div>
+            <div class="trust-item"><div class="trust-icon">🥩</div><div><strong data-fr="Viande fraîche" data-ar="لحم طازج" data-en="Fresh Meat">Viande fraîche</strong><span data-fr="100% quotidienne" data-ar="100% يومي" data-en="100% daily">100% quotidienne</span></div></div>
+            <div class="trust-item"><div class="trust-icon">⭐</div><div><strong data-fr="4.8/5" data-ar="4.8/5" data-en="4.8/5">4.8/5</strong><span data-fr="+500 avis" data-ar="+500 تقييم" data-en="+500 reviews">+500 avis</span></div></div>
+        </div>
+    </section>
 
     <section class="menu-container" id="menu">
         <div class="category-header">
             <span data-fr="NOS BURGERS" data-ar="برجرنا" data-en="OUR BURGERS">NOS BURGERS</span>
             <h2 data-fr="Le Menu" data-ar="القائمة" data-en="The Menu">Le Menu</h2>
         </div>
-
         <div class="grid">
             <div class="card">
                 <div class="card-img-wrapper">
                     <span class="badge best" data-fr="BEST SELLER" data-ar="الأكثر مبيعاً" data-en="BEST SELLER">BEST SELLER</span>
-                    <img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Classic Burger">
+                    <img src="burger-classic.jpg" alt="Classic Burger">
                 </div>
                 <div class="card-content">
                     <div class="card-brand">House Special</div>
                     <h3 class="card-title" data-fr="Classic Burger" data-ar="كلاسيك برجر" data-en="Classic Burger">Classic Burger</h3>
-                    <p class="card-desc" data-fr="Bœuf frais, cheddar, laitue, tomate." data-ar="لحم بقري طازج، جبنة شيدر، خس، طماطم" data-en="Fresh beef, cheddar, lettuce, tomato.">Bœuf frais, cheddar, laitue, tomate.</p>
-                    <div class="price-row">
-                        <span class="price-new">800 DA</span>
-                        <span class="price-old">1000 DA</span>
-                        <span class="price-disc">-20%</span>
-                    </div>
-                    <button class="card-btn" onclick="order('Classic Burger', 800)" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
+                    <p class="card-desc" data-fr="Bœuf frais, cheddar, laitue, tomate, sauce maison." data-ar="لحم بقري طازج، شيدر، خس، طماطم، صوص خاص." data-en="Fresh beef, cheddar, lettuce, tomato, house sauce.">Bœuf frais, cheddar, laitue, tomate, sauce maison.</p>
+                    <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">4.9 (128)</span></div>
+                    <div class="price-row"><span class="price-new">800 DA</span><span class="price-old">1000 DA</span><span class="price-disc">-20%</span></div>
+                    <button class="card-btn" onclick="order('Classic Burger', '800')" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-img-wrapper">
                     <span class="badge new" data-fr="NOUVEAU" data-ar="جديد" data-en="NEW">NOUVEAU</span>
-                    <img src="https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Double Cheese">
+                    <img src="burger-double.jpg" alt="Double Cheese">
                 </div>
                 <div class="card-content">
                     <div class="card-brand">House Special</div>
                     <h3 class="card-title" data-fr="Double Cheese" data-ar="دوبل تشيز" data-en="Double Cheese">Double Cheese</h3>
-                    <p class="card-desc" data-fr="Double viande, double fromage, oignons caramélisés." data-ar="قطعتين لحم، جبنة مضاعفة، بصل مكرمل" data-en="Double meat, double cheese, caramelized onions.">Double viande, double fromage, oignons caramélisés.</p>
-                    <div class="price-row">
-                        <span class="price-new">1100 DA</span>
-                        <span class="price-old">1400 DA</span>
-                        <span class="price-disc">-21%</span>
-                    </div>
-                    <button class="card-btn" onclick="order('Double Cheese', 1100)" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
+                    <p class="card-desc" data-fr="Double viande, double fromage, oignons caramélisés, frites incluses." data-ar="قطعتين لحم، جبنة مضاعفة، بصل مكرمل، بطاطس مرفقة." data-en="Double meat, double cheese, caramelized onions, fries included.">Double viande, double fromage, oignons caramélisés, frites incluses.</p>
+                    <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">4.8 (94)</span></div>
+                    <div class="price-row"><span class="price-new">1100 DA</span><span class="price-old">1400 DA</span><span class="price-disc">-21%</span></div>
+                    <button class="card-btn" onclick="order('Double Cheese', '1100')" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-img-wrapper">
-                    <img src="https://images.pexels.com/photos/1556688/pexels-photo-1556688.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken Burger">
+                    <span class="badge best" data-fr="TOP" data-ar="مميز" data-en="TOP">TOP</span>
+                    <img src="burger-thai.jpg" alt="Thai Box">
                 </div>
                 <div class="card-content">
-                    <div class="card-brand">House Special</div>
-                    <h3 class="card-title" data-fr="Chicken Burger" data-ar="تشيكن برجر" data-en="Chicken Burger">Chicken Burger</h3>
-                    <p class="card-desc" data-fr="Poulet croustillant, cornichons, sauce à l'ail." data-ar="صدر دجاج مقرمش، مخلل، صوص الثوم" data-en="Crispy chicken, pickles, garlic sauce.">Poulet croustillant, cornichons, sauce à l'ail.</p>
-                    <div class="price-row">
-                        <span class="price-new">750 DA</span>
-                        <span class="price-old">950 DA</span>
-                        <span class="price-disc">-21%</span>
-                    </div>
-                    <button class="card-btn" onclick="order('Chicken Burger', 750)" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-img-wrapper">
-                    <img src="https://images.pexels.com/photos/115740/pexels-photo-115740.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Spicy Burger">
-                </div>
-                <div class="card-content">
-                    <div class="card-brand">House Special</div>
-                    <h3 class="card-title" data-fr="Spicy Burger" data-ar="سبايسي برجر" data-en="Spicy Burger">Spicy Burger</h3>
-                    <p class="card-desc" data-fr="Viande épicée, fromage, jalapeños, sauce piquante." data-ar="لحم حار، جبنة، هالبينو، صوص حار" data-en="Spicy meat, cheese, jalapeños, hot sauce.">Viande épicée, fromage, jalapeños, sauce piquante.</p>
-                    <div class="price-row">
-                        <span class="price-new">900 DA</span>
-                        <span class="price-old">1100 DA</span>
-                        <span class="price-disc">-18%</span>
-                    </div>
-                    <button class="card-btn" onclick="order('Spicy Burger', 900)" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
+                    <div class="card-brand">Spécialité du Chef</div>
+                    <h3 class="card-title" data-fr="Thai Box" data-ar="تاي بوكس" data-en="Thai Box">Thai Box</h3>
+                    <p class="card-desc" data-fr="Wrap grillé, frites au fromage fondu, épices secrètes." data-ar="رول مشوي، بطاطس بالجبنة الذائبة، توابل سرية." data-en="Grilled wrap, cheesy fries, secret spices.">Wrap grillé, frites au fromage fondu, épices secrètes.</p>
+                    <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-count">4.7 (67)</span></div>
+                    <div class="price-row"><span class="price-new">950 DA</span><span class="price-old">1200 DA</span><span class="price-disc">-21%</span></div>
+                    <button class="card-btn" onclick="order('Thai Box', '950')" data-fr="Commander" data-ar="اطلب الآن" data-en="Order Now">Commander</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="footer" id="contact">
+    <section class="reviews" id="reviews">
+        <div class="category-header">
+            <span data-fr="AVIS CLIENTS" data-ar="آراء الزبائن" data-en="REVIEWS">AVIS CLIENTS</span>
+            <h2 data-fr="Ce qu'ils <em>disent</em>" data-ar="شنو <em>يقولو</em>" data-en="What They <em>Say</em>">Ce qu'ils <em>disent</em></h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p data-fr="&quot;Le meilleur burger d'Alger ! La viande est vraiment fraîche, on le sent.&quot;" data-ar="&quot;أحسن برجر في الجزائر! اللحم طازج بزاف، تحس فيه.&quot;" data-en="&quot;Best burger in Algiers! The meat is truly fresh, you can taste it.&quot;">"Le meilleur burger d'Alger ! La viande est vraiment fraîche, on le sent."</p>
+                <div class="review-author"><div class="review-avatar">Y</div><div><strong>Yacine M.</strong><span>Alger Centre</span></div></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p data-fr="&quot;Livraison en 30 min, burger encore chaud. Service impeccable !&quot;" data-ar="&quot;التوصيل في 30 دقيقة، البرجر لسا سخون. خدمة ممتازة!&quot;" data-en="&quot;Delivered in 30 min, burger still hot. Impeccable service!&quot;">"Livraison en 30 min, burger encore chaud. Service impeccable !"</p>
+                <div class="review-author"><div class="review-avatar">S</div><div><strong>Sarah B.</strong><span>Bab Ezzouar</span></div></div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p data-fr="&quot;La Thai Box est incroyable, les frites au fromage valent le détour.&quot;" data-ar="&quot;التاي بوكس خيالية، بطاطس بالجبنة تستاهل التجربة.&quot;" data-en="&quot;The Thai Box is amazing, the cheesy fries are worth trying.&quot;">"La Thai Box est incroyable, les frites au fromage valent le détour."</p>
+                <div class="review-author"><div class="review-avatar">A</div><div><strong>Amine K.</strong><span>Hussein Dey</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info" id="contact">
+        <div class="info-grid">
+            <div class="info-card">
+                <h3 data-fr="📍 Adresse" data-ar="📍 العنوان" data-en="📍 Address">📍 Adresse</h3>
+                <p data-fr="12 Rue Didouche Mourad,<br>Alger Centre, 16000" data-ar="12 شارع ديدوش مراد،<br>وسط الجزائر، 16000" data-en="12 Rue Didouche Mourad,<br>Algiers Centre, 16000">12 Rue Didouche Mourad,<br>Alger Centre, 16000</p>
+            </div>
+            <div class="info-card">
+                <h3 data-fr="🕐 Horaires" data-ar="🕐 الأوقات" data-en="🕐 Hours">🕐 Horaires</h3>
+                <p data-fr="Lun–Dim: 11h – 23h<br>Vendredi: 14h – 23h" data-ar="الأحد–السبت: 11م – 11ل<br>الجمعة: 2م – 11ل" data-en="Mon–Sun: 11am – 11pm<br>Friday: 2pm – 11pm">Lun–Dim: 11h – 23h<br>Vendredi: 14h – 23h</p>
+            </div>
+            <div class="info-card">
+                <h3 data-fr="📞 Contact" data-ar="📞 التواصل" data-en="📞 Contact">📞 Contact</h3>
+                <p data-fr="WhatsApp: <a href='https://wa.me/213551837779'>0551 83 77 79</a><br>TikTok: @burgerhouse" data-ar="واتساب: <a href='https://wa.me/213551837779'>0551 83 77 79</a><br>تيك توك: @burgerhouse" data-en="WhatsApp: <a href='https://wa.me/213551837779'>0551 83 77 79</a><br>TikTok: @burgerhouse">WhatsApp: <a href="https://wa.me/213551837779">0551 83 77 79</a><br>TikTok: @burgerhouse</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
         <div class="footer-qr">
             <h4 data-fr="Scannez pour commander" data-ar="امسح الكود واطلب" data-en="Scan to order">Scannez pour commander</h4>
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/213551837779" alt="QR Code WhatsApp">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/213551837779" alt="QR Code">
         </div>
         <p>© 2024 Burger House. Tous droits réservés.</p>
     </footer>
 
-    <a href="https://wa.me/213551837779" class="fab-whatsapp" target="_blank">
+    <a href="https://wa.me/213551837779" class="fab-whatsapp" target="_blank" aria-label="WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
     </a>
 
     <script>
+        // Preloader
+        (function() {
+            const fill = document.getElementById('preloaderFill');
+            let p = 0;
+            const tick = setInterval(() => {
+                p = Math.min(p + Math.random() * 22, 90);
+                fill.style.width = p + '%';
+            }, 100);
+            window.addEventListener('load', () => {
+                clearInterval(tick);
+                fill.style.width = '100%';
+                setTimeout(() => document.getElementById('preloader').classList.add('done'), 400);
+            });
+        })();
+
+        // Sidebar
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('active');
             document.getElementById('sidebarOverlay').classList.toggle('active');
         }
 
+        // Order
         function order(itemName, price) {
-            const phone = "213551837779";
-            const message = `Bonjour Burger House! 🍔\n\nJe voudrais commander:\n*${itemName}*\n💰 Prix: ${price} DA\n\nMerci de confirmer ma commande!`;
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+            const msg = `Bonjour Burger House! 🍔\n\nJe voudrais commander:\n*${itemName}*\n💰 Prix: ${price} DA\n\nMerci de confirmer ma commande!`;
+            window.open(`https://wa.me/213551837779?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // ============================================
-        // نظام تغيير اللغة (عربي، فرنسي، إنجليزي)
-        // ============================================
-        let currentLang = 'fr'; // اللغة الافتراضية
-
+        // Language
+        let currentLang = 'fr';
         function changeLang() {
             const html = document.getElementById('htmlRoot');
             const btn = document.getElementById('langBtn');
-            const elements = document.querySelectorAll('[data-fr][data-ar][data-en]');
-
+            const els = document.querySelectorAll('[data-fr][data-ar][data-en]');
             if (currentLang === 'fr') {
-                // تحويل للعربية
-                currentLang = 'ar';
-                html.lang = 'ar';
-                html.dir = 'rtl';
-                btn.textContent = 'AR';
-                elements.forEach(el => el.innerHTML = el.getAttribute('data-ar'));
+                currentLang = 'ar'; html.lang = 'ar'; html.dir = 'rtl'; btn.textContent = 'AR';
+                els.forEach(el => el.innerHTML = el.getAttribute('data-ar'));
             } else if (currentLang === 'ar') {
-                // تحويل للإنجليزية
-                currentLang = 'en';
-                html.lang = 'en';
-                html.dir = 'ltr';
-                btn.textContent = 'EN';
-                elements.forEach(el => el.innerHTML = el.getAttribute('data-en'));
+                currentLang = 'en'; html.lang = 'en'; html.dir = 'ltr'; btn.textContent = 'EN';
+                els.forEach(el => el.innerHTML = el.getAttribute('data-en'));
             } else {
-                // تحويل للفرنسية
-                currentLang = 'fr';
-                html.lang = 'fr';
-                html.dir = 'ltr';
-                btn.textContent = 'FR';
-                elements.forEach(el => el.innerHTML = el.getAttribute('data-fr'));
+                currentLang = 'fr'; html.lang = 'fr'; html.dir = 'ltr'; btn.textContent = 'FR';
+                els.forEach(el => el.innerHTML = el.getAttribute('data-fr'));
             }
         }
+
+        // Card animations
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.card').forEach((c, i) => { c.style.transitionDelay = (i * 90) + 'ms'; observer.observe(c); });
     </script>
 </body>
 </html>
